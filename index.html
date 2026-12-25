@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABETO | Ramadan 2027</title>
+<title>SOFRETNA | Ramadan 2027</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
@@ -31,7 +31,7 @@ header {
     color: #e9c46a;
     font-size: 38px;
     font-weight: 800;
-    letter-spacing: 7px;
+    letter-spacing: 5px;
 }
 
 .subtitle {
@@ -181,7 +181,7 @@ button:disabled {
     color: #e9c46a;
 }
 
-#status {
+#status, #iftarStatus {
     margin-top: 12px;
     font-size: 13px;
     overflow-wrap: anywhere;
@@ -190,11 +190,6 @@ button:disabled {
 .small {
     font-size: 12px;
     color: #bba9d2;
-}
-
-a {
-    color: #e9c46a;
-    overflow-wrap: anywhere;
 }
 
 @media(max-width: 450px) {
@@ -208,15 +203,15 @@ a {
 <body>
 
 <header>
-    <div class="logo">ABETO</div>
-    <div class="subtitle">A little surprise for Ramadan 2027 ✨</div>
+    <div class="logo">SOFRETNA</div>
+    <div class="subtitle">One table. Many surprises. One Ramadan. 🌙</div>
 </header>
 
 <main class="container">
 
-    <section class="card" id="countdownCard">
+    <section class="card">
         <h2>Ramadan is coming 🌙</h2>
-        <p>Get ready to share an Iftar full of surprises.</p>
+        <p>Prepare an Iftar full of surprises with the people you love.</p>
 
         <div class="countdown">
             <div class="time-box">
@@ -240,17 +235,16 @@ a {
 
     <section class="card" id="home">
         <h2>Create your Iftar 🍽️</h2>
-        <p>Create your own Iftar and share its link with your friends.</p>
+        <p>Create your own Iftar and invite your friends to add a surprise dish.</p>
 
         <input id="ownerName" placeholder="Your name">
         <button id="createBtn" onclick="createIftar()">Create my Iftar</button>
-
         <p id="status"></p>
     </section>
 
     <section class="card hidden" id="createdCard">
         <h2>Your Iftar is ready! 🎉</h2>
-        <p>Share this link with your friends:</p>
+        <p>This is your personal Iftar link. Share it with your friends:</p>
 
         <input id="shareLink" readonly>
         <button onclick="copyLink()">Copy my link</button>
@@ -269,7 +263,7 @@ a {
             <hr style="border-color:#60447d;margin:20px 0">
 
             <h3>Add your dish 🍲</h3>
-            <p>Choose an Egyptian Ramadan dish and leave a message.</p>
+            <p>Choose a dish and leave a little message.</p>
 
             <input id="guestName" placeholder="Your name">
             <input id="foodName" placeholder="Your dish (e.g. Mahshi)">
@@ -289,10 +283,14 @@ a {
 </main>
 
 <script>
-/* YOUR GOOGLE APPS SCRIPT URL */
+
+/* GOOGLE APPS SCRIPT URL */
+
 const API_URL = "https://script.google.com/macros/s/AKfycbxGf6mxGppmJQbKFLfEbVvZwdFJKEK9gjJ7rTkOEUwmFuO3jH6PYh25Qmg-DuaIjVPURg/exec";
 
-/* Ramadan 2027 countdown estimate */
+
+/* COUNTDOWN */
+
 const RAMADAN_DATE = new Date("2027-02-08T00:00:00+02:00");
 
 function updateCountdown() {
@@ -334,9 +332,22 @@ async function api(action, values = {}) {
 }
 
 
-/* CREATE IFTAR */
+/* GET MY SAVED IFTAR */
+
+function getMyIftar() {
+    return localStorage.getItem("sofretna_my_iftar");
+}
+
+
+/* CREATE ONLY ONE IFTAR */
 
 async function createIftar() {
+
+    if (getMyIftar()) {
+        alert("You already have an Iftar!");
+        return;
+    }
+
     const name = document.getElementById("ownerName").value.trim();
     const status = document.getElementById("status");
     const button = document.getElementById("createBtn");
@@ -359,33 +370,42 @@ async function createIftar() {
             throw new Error("The server did not return an Iftar ID and owner token.");
         }
 
-        localStorage.setItem("abeto_owner_" + id, token);
+        localStorage.setItem("sofretna_my_iftar", id);
+        localStorage.setItem("sofretna_owner_" + id, token);
 
-        const link = location.origin + location.pathname + "?id=" +
-            encodeURIComponent(id);
-
-        document.getElementById("shareLink").value = link;
-        document.getElementById("createdCard").classList.remove("hidden");
-
-        status.textContent = "Your Iftar was created!";
-        openIftar(id);
+        showMyIftar(id);
 
     } catch (error) {
         status.textContent = "Error: " + error.message;
-    } finally {
         button.disabled = false;
     }
 }
 
 
-/* COPY SHARE LINK */
+/* SHOW MY IFTAR */
+
+function showMyIftar(id) {
+
+    const link = location.origin + location.pathname +
+        "?id=" + encodeURIComponent(id);
+
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("createdCard").classList.remove("hidden");
+    document.getElementById("shareLink").value = link;
+
+    openIftar(id);
+}
+
+
+/* COPY LINK */
 
 async function copyLink() {
+
     const link = document.getElementById("shareLink").value;
 
     try {
         await navigator.clipboard.writeText(link);
-        alert("Link copied!");
+        alert("Your Iftar link was copied!");
     } catch {
         document.getElementById("shareLink").select();
         alert("Copy the selected link.");
@@ -396,18 +416,19 @@ async function copyLink() {
 /* OPEN IFTAR */
 
 async function openIftar(id) {
-    document.getElementById("home").classList.add("hidden");
+
     document.getElementById("iftarCard").classList.remove("hidden");
 
-    const token = localStorage.getItem("abeto_owner_" + id) || "";
-
+    const token = localStorage.getItem("sofretna_owner_" + id) || "";
     const status = document.getElementById("iftarStatus");
+
     status.textContent = "Loading Iftar...";
 
     try {
-        const data = await api("get", { id, token });
 
+        const data = await api("get", { id, token });
         const iftar = data.iftar || data;
+
         const isOwner = Boolean(data.isOwner || iftar.isOwner);
 
         document.getElementById("iftarTitle").textContent =
@@ -416,7 +437,7 @@ async function openIftar(id) {
         document.getElementById("iftarDescription").textContent =
             isOwner
             ? "This is your Iftar. Your friends are preparing surprises!"
-            : "You are invited! Add a dish to surprise the Iftar owner.";
+            : "You've been invited! Add a dish to surprise the owner.";
 
         document.getElementById("foodForm").classList.toggle("hidden", isOwner);
 
@@ -426,9 +447,11 @@ async function openIftar(id) {
         plates.innerHTML = "";
 
         if (contributors.length === 0) {
-            plates.innerHTML = "<p>No one has joined yet. Share the link!</p>";
+            plates.textContent = "No one has joined yet. Share the link!";
         } else {
+
             contributors.forEach(item => {
+
                 const person = typeof item === "string"
                     ? item
                     : item.name || "Guest";
@@ -452,6 +475,7 @@ async function openIftar(id) {
         const revealed = Boolean(data.revealed || iftar.revealed);
 
         if (revealed) {
+
             document.getElementById("revealArea").classList.remove("hidden");
             document.getElementById("contributorArea").classList.add("hidden");
             document.getElementById("foodForm").classList.add("hidden");
@@ -463,12 +487,13 @@ async function openIftar(id) {
             area.innerHTML = "";
 
             contributions.forEach(item => {
+
                 const box = document.createElement("div");
                 box.className = "message";
 
                 const title = document.createElement("strong");
-                title.textContent = (item.food || "Dish") + " — " +
-                    (item.name || "Guest");
+                title.textContent =
+                    (item.food || "Dish") + " — " + (item.name || "Guest");
 
                 const message = document.createElement("p");
                 message.textContent = item.message || "";
@@ -489,6 +514,7 @@ async function openIftar(id) {
 /* ADD A DISH */
 
 async function addDish() {
+
     const id = new URLSearchParams(location.search).get("id");
 
     const name = document.getElementById("guestName").value.trim();
@@ -507,6 +533,7 @@ async function addDish() {
     status.textContent = "Sending your surprise...";
 
     try {
+
         await api("add", {
             id,
             name,
@@ -527,13 +554,28 @@ async function addDish() {
 }
 
 
-/* AUTOMATICALLY OPEN A SHARED IFTAR */
+/* STARTUP */
 
-const currentId = new URLSearchParams(location.search).get("id");
+const sharedId = new URLSearchParams(location.search).get("id");
+const savedId = getMyIftar();
 
-if (currentId) {
-    openIftar(currentId);
+if (sharedId) {
+
+    // If this browser owns this Iftar, show its share link too.
+    if (sharedId === savedId) {
+        showMyIftar(sharedId);
+    } else {
+        document.getElementById("home").classList.add("hidden");
+        openIftar(sharedId);
+    }
+
+} else if (savedId) {
+
+    // Restore the same Iftar after refresh.
+    showMyIftar(savedId);
+
 }
+
 </script>
 
 </body>
