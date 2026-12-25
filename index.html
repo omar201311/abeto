@@ -181,15 +181,25 @@ button:disabled {
     color: #e9c46a;
 }
 
+.create-own {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    color: #e9c46a;
+    text-decoration: underline;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.create-own:hover {
+    color: #f6d98d;
+}
+
 #status, #iftarStatus {
     margin-top: 12px;
     font-size: 13px;
     overflow-wrap: anywhere;
-}
-
-.small {
-    font-size: 12px;
-    color: #bba9d2;
 }
 
 @media(max-width: 450px) {
@@ -244,8 +254,7 @@ button:disabled {
 
     <section class="card hidden" id="createdCard">
         <h2>Your Iftar is ready! 🎉</h2>
-        <p>This is your personal Iftar link. Share it with your friends:</p>
-
+        <p>Share your personal Iftar link with your friends:</p>
         <input id="shareLink" readonly>
         <button onclick="copyLink()">Copy my link</button>
     </section>
@@ -253,6 +262,11 @@ button:disabled {
     <section class="card hidden" id="iftarCard">
         <h2 id="iftarTitle">Welcome to the Iftar 🍽️</h2>
         <p id="iftarDescription"></p>
+
+        <a id="createOwnLink" class="create-own hidden"
+           href="./">
+            + Create your own Iftar
+        </a>
 
         <div id="contributorArea">
             <h3>People joining this Iftar</h3>
@@ -284,8 +298,6 @@ button:disabled {
 
 <script>
 
-/* GOOGLE APPS SCRIPT URL */
-
 const API_URL = "https://script.google.com/macros/s/AKfycbxGf6mxGppmJQbKFLfEbVvZwdFJKEK9gjJ7rTkOEUwmFuO3jH6PYh25Qmg-DuaIjVPURg/exec";
 
 
@@ -313,7 +325,7 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
-/* API CONNECTION */
+/* API */
 
 async function api(action, values = {}) {
     const params = new URLSearchParams({
@@ -332,14 +344,14 @@ async function api(action, values = {}) {
 }
 
 
-/* GET MY SAVED IFTAR */
+/* SAVED IFTAR */
 
 function getMyIftar() {
     return localStorage.getItem("sofretna_my_iftar");
 }
 
 
-/* CREATE ONLY ONE IFTAR */
+/* CREATE IFTAR */
 
 async function createIftar() {
 
@@ -382,7 +394,7 @@ async function createIftar() {
 }
 
 
-/* SHOW MY IFTAR */
+/* SHOW OWNER IFTAR */
 
 function showMyIftar(id) {
 
@@ -439,6 +451,13 @@ async function openIftar(id) {
             ? "This is your Iftar. Your friends are preparing surprises!"
             : "You've been invited! Add a dish to surprise the owner.";
 
+        // Guests see the Create your own Iftar link.
+        const createOwnLink = document.getElementById("createOwnLink");
+
+        createOwnLink.classList.toggle("hidden", isOwner);
+        createOwnLink.href = location.origin + location.pathname;
+
+        // Only guests can submit dishes.
         document.getElementById("foodForm").classList.toggle("hidden", isOwner);
 
         const contributors = data.contributors || iftar.contributors || [];
@@ -511,7 +530,7 @@ async function openIftar(id) {
 }
 
 
-/* ADD A DISH */
+/* ADD DISH */
 
 async function addDish() {
 
@@ -561,7 +580,6 @@ const savedId = getMyIftar();
 
 if (sharedId) {
 
-    // If this browser owns this Iftar, show its share link too.
     if (sharedId === savedId) {
         showMyIftar(sharedId);
     } else {
@@ -571,7 +589,6 @@ if (sharedId) {
 
 } else if (savedId) {
 
-    // Restore the same Iftar after refresh.
     showMyIftar(savedId);
 
 }
