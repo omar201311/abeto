@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABETO | Ramadan 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #160d2b;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.logo {
+    color: #e9c46a;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 7px;
+}
+
+.subtitle {
+    color: #c6b5df;
+    font-size: 13px;
+}
+
+.container {
+    width: 90%;
+    max-width: 650px;
+    margin: 20px auto 60px;
+}
+
+.card {
+    background: #24163d;
+    border: 1px solid #60447d;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px #0003;
+}
+
+h2 {
+    color: #e9c46a;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #e9c46a;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #d2c6e2;
+    line-height: 1.7;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #765b91;
+    border-radius: 10px;
+    background: #160d2b;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #e9c46a;
+    color: #24163d;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #f6d98d;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.time-box {
+    background: #160d2b;
+    padding: 15px 5px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.time-box strong {
+    display: block;
+    font-size: 24px;
+    color: #e9c46a;
+}
+
+.time-box span {
+    font-size: 11px;
+    color: #c6b5df;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.plate {
+    background: #38264e;
+    border: 1px solid #8a6a9f;
+    border-radius: 50%;
+    width: 125px;
+    height: 125px;
+    margin: 12px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    overflow-wrap: anywhere;
+}
+
+.plate .dish {
+    color: #e9c46a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.plate .person {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.plates {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.message {
+    background: #160d2b;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.message strong {
+    color: #e9c46a;
+}
+
+#status {
+    margin-top: 12px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.small {
+    font-size: 12px;
+    color: #bba9d2;
+}
+
+a {
+    color: #e9c46a;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 450px) {
+    .card { padding: 18px; }
+    .logo { font-size: 30px; }
+    .time-box strong { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ABETO</div>
+    <div class="subtitle">A little surprise for Ramadan 2027 ✨</div>
+</header>
+
+<main class="container">
+
+    <section class="card" id="countdownCard">
+        <h2>Ramadan is coming 🌙</h2>
+        <p>Get ready to share an Iftar full of surprises.</p>
+
+        <div class="countdown">
+            <div class="time-box">
+                <strong id="days">0</strong>
+                <span>Days</span>
+            </div>
+            <div class="time-box">
+                <strong id="hours">0</strong>
+                <span>Hours</span>
+            </div>
+            <div class="time-box">
+                <strong id="minutes">0</strong>
+                <span>Minutes</span>
+            </div>
+            <div class="time-box">
+                <strong id="seconds">0</strong>
+                <span>Seconds</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="card" id="home">
+        <h2>Create your Iftar 🍽️</h2>
+        <p>Create your own Iftar and share its link with your friends.</p>
+
+        <input id="ownerName" placeholder="Your name">
+        <button id="createBtn" onclick="createIftar()">Create my Iftar</button>
+
+        <p id="status"></p>
+    </section>
+
+    <section class="card hidden" id="createdCard">
+        <h2>Your Iftar is ready! 🎉</h2>
+        <p>Share this link with your friends:</p>
+
+        <input id="shareLink" readonly>
+        <button onclick="copyLink()">Copy my link</button>
+    </section>
+
+    <section class="card hidden" id="iftarCard">
+        <h2 id="iftarTitle">Welcome to the Iftar 🍽️</h2>
+        <p id="iftarDescription"></p>
+
+        <div id="contributorArea">
+            <h3>People joining this Iftar</h3>
+            <div class="plates" id="plates"></div>
+        </div>
+
+        <div id="foodForm" class="hidden">
+            <hr style="border-color:#60447d;margin:20px 0">
+
+            <h3>Add your dish 🍲</h3>
+            <p>Choose an Egyptian Ramadan dish and leave a message.</p>
+
+            <input id="guestName" placeholder="Your name">
+            <input id="foodName" placeholder="Your dish (e.g. Mahshi)">
+            <textarea id="guestMessage" placeholder="Write a little message..."></textarea>
+
+            <button id="submitBtn" onclick="addDish()">Send my surprise</button>
+        </div>
+
+        <div id="revealArea" class="hidden">
+            <h3>🎉 The Iftar surprises!</h3>
+            <div id="revealedDishes"></div>
+        </div>
+
+        <p id="iftarStatus"></p>
+    </section>
+
+</main>
+
+<script>
+/* YOUR GOOGLE APPS SCRIPT URL */
+const API_URL = "https://script.google.com/macros/s/AKfycbxGf6mxGppmJQbKFLfEbVvZwdFJKEK9gjJ7rTkOEUwmFuO3jH6PYh25Qmg-DuaIjVPURg/exec";
+
+/* Ramadan 2027 countdown estimate */
+const RAMADAN_DATE = new Date("2027-02-08T00:00:00+02:00");
+
+function updateCountdown() {
+    const difference = Math.max(0, RAMADAN_DATE - Date.now());
+
+    document.getElementById("days").textContent =
+        Math.floor(difference / 86400000);
+
+    document.getElementById("hours").textContent =
+        Math.floor(difference / 3600000) % 24;
+
+    document.getElementById("minutes").textContent =
+        Math.floor(difference / 60000) % 60;
+
+    document.getElementById("seconds").textContent =
+        Math.floor(difference / 1000) % 60;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+/* API CONNECTION */
+
+async function api(action, values = {}) {
+    const params = new URLSearchParams({
+        action,
+        ...values
+    });
+
+    const response = await fetch(API_URL + "?" + params.toString());
+    const data = await response.json();
+
+    if (!response.ok || data.success === false) {
+        throw new Error(data.error || "Something went wrong.");
+    }
+
+    return data;
+}
+
+
+/* CREATE IFTAR */
+
+async function createIftar() {
+    const name = document.getElementById("ownerName").value.trim();
+    const status = document.getElementById("status");
+    const button = document.getElementById("createBtn");
+
+    if (!name) {
+        status.textContent = "Please enter your name.";
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Creating your Iftar...";
+
+    try {
+        const data = await api("create", { name });
+
+        const id = data.id || data.iftarId;
+        const token = data.ownerToken || data.token;
+
+        if (!id || !token) {
+            throw new Error("The server did not return an Iftar ID and owner token.");
+        }
+
+        localStorage.setItem("abeto_owner_" + id, token);
+
+        const link = location.origin + location.pathname + "?id=" +
+            encodeURIComponent(id);
+
+        document.getElementById("shareLink").value = link;
+        document.getElementById("createdCard").classList.remove("hidden");
+
+        status.textContent = "Your Iftar was created!";
+        openIftar(id);
+
+    } catch (error) {
+        status.textContent = "Error: " + error.message;
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
+/* COPY SHARE LINK */
+
+async function copyLink() {
+    const link = document.getElementById("shareLink").value;
+
+    try {
+        await navigator.clipboard.writeText(link);
+        alert("Link copied!");
+    } catch {
+        document.getElementById("shareLink").select();
+        alert("Copy the selected link.");
+    }
+}
+
+
+/* OPEN IFTAR */
+
+async function openIftar(id) {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("iftarCard").classList.remove("hidden");
+
+    const token = localStorage.getItem("abeto_owner_" + id) || "";
+
+    const status = document.getElementById("iftarStatus");
+    status.textContent = "Loading Iftar...";
+
+    try {
+        const data = await api("get", { id, token });
+
+        const iftar = data.iftar || data;
+        const isOwner = Boolean(data.isOwner || iftar.isOwner);
+
+        document.getElementById("iftarTitle").textContent =
+            (iftar.name || data.name || "Our Iftar") + " 🍽️";
+
+        document.getElementById("iftarDescription").textContent =
+            isOwner
+            ? "This is your Iftar. Your friends are preparing surprises!"
+            : "You are invited! Add a dish to surprise the Iftar owner.";
+
+        document.getElementById("foodForm").classList.toggle("hidden", isOwner);
+
+        const contributors = data.contributors || iftar.contributors || [];
+        const plates = document.getElementById("plates");
+
+        plates.innerHTML = "";
+
+        if (contributors.length === 0) {
+            plates.innerHTML = "<p>No one has joined yet. Share the link!</p>";
+        } else {
+            contributors.forEach(item => {
+                const person = typeof item === "string"
+                    ? item
+                    : item.name || "Guest";
+
+                const plate = document.createElement("div");
+                plate.className = "plate";
+
+                const dish = document.createElement("span");
+                dish.className = "dish";
+                dish.textContent = "🎁 Surprise";
+
+                const name = document.createElement("span");
+                name.className = "person";
+                name.textContent = person;
+
+                plate.append(dish, name);
+                plates.appendChild(plate);
+            });
+        }
+
+        const revealed = Boolean(data.revealed || iftar.revealed);
+
+        if (revealed) {
+            document.getElementById("revealArea").classList.remove("hidden");
+            document.getElementById("contributorArea").classList.add("hidden");
+            document.getElementById("foodForm").classList.add("hidden");
+
+            const contributions =
+                data.contributions || iftar.contributions || [];
+
+            const area = document.getElementById("revealedDishes");
+            area.innerHTML = "";
+
+            contributions.forEach(item => {
+                const box = document.createElement("div");
+                box.className = "message";
+
+                const title = document.createElement("strong");
+                title.textContent = (item.food || "Dish") + " — " +
+                    (item.name || "Guest");
+
+                const message = document.createElement("p");
+                message.textContent = item.message || "";
+
+                box.append(title, message);
+                area.appendChild(box);
+            });
+        }
+
+        status.textContent = "";
+
+    } catch (error) {
+        status.textContent = "Could not load Iftar: " + error.message;
+    }
+}
+
+
+/* ADD A DISH */
+
+async function addDish() {
+    const id = new URLSearchParams(location.search).get("id");
+
+    const name = document.getElementById("guestName").value.trim();
+    const food = document.getElementById("foodName").value.trim();
+    const message = document.getElementById("guestMessage").value.trim();
+
+    const button = document.getElementById("submitBtn");
+    const status = document.getElementById("iftarStatus");
+
+    if (!name || !food || !message) {
+        status.textContent = "Please fill in all three fields.";
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Sending your surprise...";
+
+    try {
+        await api("add", {
+            id,
+            name,
+            food,
+            message
+        });
+
+        document.getElementById("foodForm").classList.add("hidden");
+        status.textContent = "Your surprise was sent! 🎉";
+
+        await openIftar(id);
+
+    } catch (error) {
+        status.textContent = "Error: " + error.message;
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
+/* AUTOMATICALLY OPEN A SHARED IFTAR */
+
+const currentId = new URLSearchParams(location.search).get("id");
+
+if (currentId) {
+    openIftar(currentId);
+}
+</script>
+
+</body>
+</html>
