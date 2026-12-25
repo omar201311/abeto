@@ -1,286 +1,114 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SOFRETNA | Ramadan 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: 'Poppins', sans-serif;
-    background: #160d2b;
-    color: white;
-    min-height: 100vh;
-}
-
-header {
-    text-align: center;
-    padding: 30px 15px;
-}
-
-.logo {
-    color: #e9c46a;
-    font-size: 38px;
-    font-weight: 800;
-    letter-spacing: 5px;
-}
-
-.subtitle {
-    color: #c6b5df;
-    font-size: 13px;
-}
-
-.container {
-    width: 90%;
-    max-width: 650px;
-    margin: 20px auto 60px;
-}
-
-.card {
-    background: #24163d;
-    border: 1px solid #60447d;
-    border-radius: 20px;
-    padding: 25px;
-    margin-bottom: 20px;
-    box-shadow: 0 10px 30px #0003;
-}
-
-h2, h3 {
-    color: #e9c46a;
-    margin-bottom: 15px;
-}
-
-p {
-    color: #d2c6e2;
-    line-height: 1.7;
-}
-
-input, textarea {
-    width: 100%;
-    padding: 13px;
-    margin: 9px 0;
-    border: 1px solid #765b91;
-    border-radius: 10px;
-    background: #160d2b;
-    color: white;
-    font-family: inherit;
-    outline: none;
-}
-
-textarea {
-    resize: vertical;
-    min-height: 90px;
-}
-
-button {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 10px;
-    background: #e9c46a;
-    color: #24163d;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-button:hover {
-    background: #f6d98d;
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.countdown {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.time-box {
-    background: #160d2b;
-    padding: 15px 5px;
-    border-radius: 12px;
-    text-align: center;
-}
-
-.time-box strong {
-    display: block;
-    font-size: 24px;
-    color: #e9c46a;
-}
-
-.time-box span {
-    font-size: 11px;
-    color: #c6b5df;
-}
-
-.hidden {
-    display: none !important;
-}
-
-.plates {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.plate {
-    background: #38264e;
-    border: 1px solid #8a6a9f;
-    border-radius: 50%;
-    width: 125px;
-    height: 125px;
-    margin: 12px;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 10px;
-    overflow-wrap: anywhere;
-    animation: appear .4s ease;
-}
-
-.plate .dish {
-    color: #e9c46a;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.plate .person {
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-.message {
-    background: #160d2b;
-    border-radius: 12px;
-    padding: 15px;
-    margin: 12px 0;
-}
-
-.message strong {
-    color: #e9c46a;
-}
-
-.create-own {
-    display: block;
-    width: fit-content;
-    margin: 20px auto;
-    color: #e9c46a;
-    text-decoration: underline;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-#status, #iftarStatus {
-    margin-top: 12px;
-    font-size: 13px;
-    overflow-wrap: anywhere;
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width: 450px) {
-    .card { padding: 18px; }
-    .logo { font-size: 30px; }
-    .time-box strong { font-size: 19px; }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;background:#160d2b;color:white;min-height:100vh}
+header{text-align:center;padding:30px 15px}
+.logo{color:#e9c46a;font-size:38px;font-weight:800;letter-spacing:5px}
+.subtitle{color:#c6b5df;font-size:13px}
+.container{width:90%;max-width:650px;margin:20px auto 60px}
+.card{background:#24163d;border:1px solid #60447d;border-radius:20px;padding:25px;margin-bottom:20px;box-shadow:0 10px 30px #0003}
+h2,h3{color:#e9c46a;margin-bottom:15px}
+p{color:#d2c6e2;line-height:1.7}
+input,textarea{width:100%;padding:13px;margin:9px 0;border:1px solid #765b91;border-radius:10px;background:#160d2b;color:white;font-family:inherit;outline:none}
+textarea{resize:vertical;min-height:90px}
+button{width:100%;padding:13px;border:none;border-radius:10px;background:#e9c46a;color:#24163d;font-weight:700;font-family:inherit;cursor:pointer;margin-top:10px}
+button:hover{background:#f6d98d}
+button:disabled{opacity:.5;cursor:not-allowed}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.time-box{background:#160d2b;padding:15px 5px;border-radius:12px;text-align:center}
+.time-box strong{display:block;font-size:24px;color:#e9c46a}
+.time-box span{font-size:11px;color:#c6b5df}
+.hidden{display:none!important}
+.plates{display:flex;flex-wrap:wrap;justify-content:center}
+.plate{background:#38264e;border:1px solid #8a6a9f;border-radius:50%;width:125px;height:125px;margin:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;overflow-wrap:anywhere;animation:appear .4s ease}
+.plate .dish{color:#e9c46a;font-size:12px;font-weight:700}
+.plate .person{font-size:11px;margin-top:5px}
+.message{background:#160d2b;border-radius:12px;padding:15px;margin:12px 0}
+.message strong{color:#e9c46a}
+.create-own{display:block;width:fit-content;margin:20px auto;color:#e9c46a;text-decoration:underline;font-size:13px;font-weight:600}
+.status{margin-top:12px;font-size:13px;overflow-wrap:anywhere}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:450px){.card{padding:18px}.logo{font-size:30px}.time-box strong{font-size:19px}}
 </style>
 </head>
 
 <body>
-
 <header>
-    <div class="logo">SOFRETNA</div>
-    <div class="subtitle">One table. Many surprises. One Ramadan. 🌙</div>
+  <div class="logo">SOFRETNA</div>
+  <div class="subtitle">One table. Many surprises. One Ramadan. 🌙</div>
 </header>
 
 <main class="container">
-
 <section class="card">
-    <h2>Ramadan is coming 🌙</h2>
-    <p>Prepare an Iftar full of surprises with the people you love.</p>
-
-    <div class="countdown">
-        <div class="time-box"><strong id="days">0</strong><span>Days</span></div>
-        <div class="time-box"><strong id="hours">0</strong><span>Hours</span></div>
-        <div class="time-box"><strong id="minutes">0</strong><span>Minutes</span></div>
-        <div class="time-box"><strong id="seconds">0</strong><span>Seconds</span></div>
-    </div>
+  <h2>Ramadan is coming 🌙</h2>
+  <p>Prepare an Iftar full of surprises with the people you love.</p>
+  <div class="countdown">
+    <div class="time-box"><strong id="days">0</strong><span>Days</span></div>
+    <div class="time-box"><strong id="hours">0</strong><span>Hours</span></div>
+    <div class="time-box"><strong id="minutes">0</strong><span>Minutes</span></div>
+    <div class="time-box"><strong id="seconds">0</strong><span>Seconds</span></div>
+  </div>
 </section>
 
 <section class="card" id="home">
-    <h2>Create your Iftar 🍽️</h2>
-    <p>Create your own Iftar and invite your friends to add a surprise dish.</p>
-    <input id="ownerName" placeholder="Your name">
-    <button id="createBtn" onclick="createIftar()">Create my Iftar</button>
-    <p id="status"></p>
+  <h2>Create your Iftar 🍽️</h2>
+  <p>Create your own Iftar and invite your friends to add a surprise dish.</p>
+  <input id="ownerName" placeholder="Your name">
+  <button id="createBtn" onclick="createIftar()">Create my Iftar</button>
+  <p class="status" id="homeStatus"></p>
 </section>
 
 <section class="card hidden" id="createdCard">
-    <h2>Your Iftar is ready! 🎉</h2>
-    <p>Share your personal Iftar link with your friends:</p>
-    <input id="shareLink" readonly>
-    <button onclick="copyLink()">Copy my link</button>
-    <button onclick="openMySurprises()">Open my surprises</button>
+  <h2>Your Iftar is ready! 🎉</h2>
+  <p>Share your personal Iftar link with your friends:</p>
+  <input id="shareLink" readonly>
+  <button onclick="copyLink()">Copy my link</button>
+  <button id="openSurprisesBtn" onclick="openMySurprises()">Open my surprises</button>
+  <p class="status" id="ownerLockMessage"></p>
 </section>
 
 <section class="card hidden" id="iftarCard">
-    <h2 id="iftarTitle">Welcome to the Iftar 🍽️</h2>
-    <p id="iftarDescription"></p>
+  <h2 id="iftarTitle">Welcome to the Iftar 🍽️</h2>
+  <p id="iftarDescription"></p>
 
-    <a id="createOwnLink" class="create-own hidden" href="./">
-        + Create your own Iftar
-    </a>
+  <a id="createOwnLink" class="create-own hidden" href="./">+ Create your own Iftar</a>
 
-    <div id="contributorArea">
-        <h3>People joining this Iftar</h3>
-        <div class="plates" id="plates"></div>
-    </div>
+  <div id="contributorArea">
+    <h3>People joining this Iftar</h3>
+    <div class="plates" id="plates"></div>
+  </div>
 
-    <div id="foodForm" class="hidden">
-        <hr style="border-color:#60447d;margin:20px 0">
-        <h3 id="formTitle">Add your dish 🍲</h3>
-        <p>Choose a dish and leave a little message.</p>
+  <div id="foodForm" class="hidden">
+    <hr style="border-color:#60447d;margin:20px 0">
+    <h3 id="formTitle">Add your dish 🍲</h3>
+    <p>Choose a dish and leave a little message.</p>
+    <input id="guestName" placeholder="Your name">
+    <input id="foodName" placeholder="Your dish (e.g. Mahshi)">
+    <textarea id="guestMessage" placeholder="Write a little message..."></textarea>
+    <button id="submitBtn" onclick="saveDish()">Send my surprise</button>
+  </div>
 
-        <input id="guestName" placeholder="Your name">
-        <input id="foodName" placeholder="Your dish (e.g. Mahshi)">
-        <textarea id="guestMessage" placeholder="Write a little message..."></textarea>
+  <div id="revealArea" class="hidden">
+    <h3>🎉 The Iftar surprises!</h3>
+    <div id="revealedDishes"></div>
+  </div>
 
-        <button id="submitBtn" onclick="saveDish()">Send my surprise</button>
-    </div>
-
-    <div id="revealArea" class="hidden">
-        <h3>🎉 The Iftar surprises!</h3>
-        <div id="revealedDishes"></div>
-    </div>
-
-    <p id="iftarStatus"></p>
+  <p class="status" id="iftarStatus"></p>
 </section>
-
 </main>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbxGf6mxGppmJQbKFLfEbVvZwdFJKEK9gjJ7rTkOEUwmFuO3jH6PYh25Qmg-DuaIjVPURg/exec";
-
 const REVEAL_DATE = new Date("2027-02-08T17:30:00+02:00");
+const RAMADAN_DATE = new Date("2027-02-08T00:00:00+02:00");
 
 const params = new URLSearchParams(location.search);
 const sharedId = params.get("id");
@@ -289,293 +117,261 @@ let currentId = null;
 let ownerMode = false;
 let editing = false;
 
-function updateCountdown() {
-    const difference = Math.max(0, new Date("2027-02-08T00:00:00+02:00") - Date.now());
-
-    document.getElementById("days").textContent = Math.floor(difference / 86400000);
-    document.getElementById("hours").textContent = Math.floor(difference / 3600000) % 24;
-    document.getElementById("minutes").textContent = Math.floor(difference / 60000) % 60;
-    document.getElementById("seconds").textContent = Math.floor(difference / 1000) % 60;
+function updateCountdown(){
+  const d = Math.max(0, RAMADAN_DATE.getTime() - Date.now());
+  document.getElementById("days").textContent = Math.floor(d/86400000);
+  document.getElementById("hours").textContent = Math.floor(d/3600000)%24;
+  document.getElementById("minutes").textContent = Math.floor(d/60000)%60;
+  document.getElementById("seconds").textContent = Math.floor(d/1000)%60;
 }
-
 updateCountdown();
-setInterval(updateCountdown, 1000);
+setInterval(updateCountdown,1000);
 
-async function api(action, values = {}) {
-    const query = new URLSearchParams({ action, ...values });
-    const response = await fetch(API_URL + "?" + query.toString());
-    const data = await response.json();
+async function api(action,values={}){
+  const query = new URLSearchParams({action,...values});
+  const response = await fetch(API_URL+"?"+query.toString());
+  if(!response.ok) throw new Error("Server connection failed.");
+  const data = await response.json();
+  if(data.success===false) throw new Error(data.error||"Something went wrong.");
+  return data;
+}
 
-    if (!response.ok || data.success === false) {
-        throw new Error(data.error || "Something went wrong.");
+function getMyIftar(){
+  return localStorage.getItem("sofretna_my_iftar")||"";
+}
+function getOwnerToken(id){
+  return localStorage.getItem("sofretna_owner_"+id)||"";
+}
+function getGuestToken(id){
+  return localStorage.getItem("sofretna_guest_"+id)||"";
+}
+
+function personalLink(id){
+  return location.origin+location.pathname+"?id="+encodeURIComponent(id);
+}
+
+async function createIftar(){
+  const name=document.getElementById("ownerName").value.trim();
+  const status=document.getElementById("homeStatus");
+  const button=document.getElementById("createBtn");
+
+  if(getMyIftar()){
+    status.textContent="You already have an Iftar on this browser.";
+    return;
+  }
+  if(!name){
+    status.textContent="Please enter your name.";
+    return;
+  }
+
+  button.disabled=true;
+  status.textContent="Creating your Iftar...";
+
+  try{
+    const data=await api("create",{name});
+    if(!data.id||!data.ownerToken) throw new Error("The server did not return your Iftar details.");
+
+    localStorage.setItem("sofretna_my_iftar",data.id);
+    localStorage.setItem("sofretna_owner_"+data.id,data.ownerToken);
+    history.replaceState(null,"", "?id="+encodeURIComponent(data.id));
+    showMyIftar(data.id);
+  }catch(error){
+    status.textContent="Error: "+error.message;
+    button.disabled=false;
+  }
+}
+
+function showMyIftar(id){
+  currentId=id;
+  ownerMode=true;
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("createdCard").classList.remove("hidden");
+  document.getElementById("shareLink").value=personalLink(id);
+  openIftar(id);
+}
+
+async function copyLink(){
+  const field=document.getElementById("shareLink");
+  try{
+    await navigator.clipboard.writeText(field.value);
+    document.getElementById("ownerLockMessage").textContent="Link copied!";
+  }catch(error){
+    field.select();
+    document.execCommand("copy");
+    document.getElementById("ownerLockMessage").textContent="Link copied!";
+  }
+}
+
+async function openMySurprises(){
+  if(Date.now()<REVEAL_DATE.getTime()){
+    document.getElementById("ownerLockMessage").textContent=
+      "You can't open your surprises until the reveal time. 🌙";
+    return;
+  }
+  await openIftar(currentId);
+}
+
+function addPlate(label,person=""){
+  const plate=document.createElement("div");
+  plate.className="plate";
+
+  const dish=document.createElement("span");
+  dish.className="dish";
+  dish.textContent=label;
+  plate.appendChild(dish);
+
+  if(person){
+    const name=document.createElement("span");
+    name.className="person";
+    name.textContent=person;
+    plate.appendChild(name);
+  }
+
+  document.getElementById("plates").appendChild(plate);
+}
+
+async function openIftar(id){
+  currentId=id;
+  const status=document.getElementById("iftarStatus");
+  status.textContent="Loading Iftar...";
+  document.getElementById("iftarCard").classList.remove("hidden");
+
+  try{
+    const ownerToken=getOwnerToken(id);
+    const guestToken=getGuestToken(id);
+
+    const data=await api("get",{id,ownerToken,guestToken});
+    ownerMode=Boolean(data.isOwner);
+
+    document.getElementById("iftarTitle").textContent=
+      (data.iftar?.name||data.owner||"Our Iftar")+" 🍽️";
+
+    document.getElementById("iftarDescription").textContent=ownerMode
+      ?"This is your Iftar. Your friends are preparing surprises!"
+      :"You've been invited! Add a dish to surprise the owner.";
+
+    document.getElementById("createOwnLink").classList.toggle("hidden",ownerMode);
+    document.getElementById("foodForm").classList.add("hidden");
+    document.getElementById("revealArea").classList.add("hidden");
+    document.getElementById("contributorArea").classList.remove("hidden");
+
+    const plates=document.getElementById("plates");
+    plates.innerHTML="";
+
+    const contributors=data.contributors||[];
+
+    if(contributors.length===0){
+      plates.textContent="No one has joined yet. Share the link!";
+    }else{
+      contributors.forEach(person=>{
+        addPlate(ownerMode?"🎁 Surprise":"🎁 Surprise",ownerMode?person:"");
+      });
     }
 
-    return data;
-}
+    if(ownerMode){
+      if(data.revealed){
+        document.getElementById("contributorArea").classList.add("hidden");
+        document.getElementById("revealArea").classList.remove("hidden");
+        const area=document.getElementById("revealedDishes");
+        area.innerHTML="";
 
-function getMyIftar() {
-    return localStorage.getItem("sofretna_my_iftar");
-}
+        (data.contributions||[]).forEach(item=>{
+          const box=document.createElement("div");
+          box.className="message";
 
-function getOwnerToken(id) {
-    return localStorage.getItem("sofretna_owner_" + id) || "";
-}
+          const title=document.createElement("strong");
+          title.textContent=(item.food||"Dish")+" — "+(item.name||"Guest");
 
-function getGuestToken(id) {
-    return localStorage.getItem("sofretna_guest_" + id) || "";
-}
+          const message=document.createElement("p");
+          message.textContent=item.message||"";
 
-async function createIftar() {
-    const name = document.getElementById("ownerName").value.trim();
-    const status = document.getElementById("status");
-    const button = document.getElementById("createBtn");
+          box.append(title,message);
+          area.appendChild(box);
+        });
+      }else{
+        document.getElementById("ownerLockMessage").textContent=
+          "Your surprises will unlock at the scheduled reveal time. 🌙";
+      }
+    }else if(!data.revealed){
+      document.getElementById("foodForm").classList.remove("hidden");
+      const own=data.ownContribution;
 
-    if (getMyIftar()) {
-        status.textContent = "You already have an Iftar!";
-        return;
+      if(own){
+        editing=true;
+        document.getElementById("formTitle").textContent="Edit your surprise ✏️";
+        document.getElementById("guestName").value=own.name||"";
+        document.getElementById("foodName").value=own.food||"";
+        document.getElementById("guestMessage").value=own.message||"";
+        document.getElementById("submitBtn").textContent="Save changes";
+      }else{
+        editing=false;
+        document.getElementById("formTitle").textContent="Add your dish 🍲";
+        document.getElementById("guestName").value="";
+        document.getElementById("foodName").value="";
+        document.getElementById("guestMessage").value="";
+        document.getElementById("submitBtn").textContent="Send my surprise";
+      }
     }
 
-    if (!name) {
-        status.textContent = "Please enter your name.";
-        return;
-    }
-
-    button.disabled = true;
-    status.textContent = "Creating your Iftar...";
-
-    try {
-        const data = await api("create", { name });
-        const id = data.id || data.iftarId;
-        const token = data.ownerToken || data.token;
-
-        if (!id || !token) throw new Error("The server did not return your Iftar details.");
-
-        localStorage.setItem("sofretna_my_iftar", id);
-        localStorage.setItem("sofretna_owner_" + id, token);
-
-        showMyIftar(id);
-    } catch (error) {
-        status.textContent = "Error: " + error.message;
-        button.disabled = false;
-    }
+    status.textContent="";
+  }catch(error){
+    status.textContent="Could not load Iftar: "+error.message;
+  }
 }
 
-function showMyIftar(id) {
-    currentId = id;
-    ownerMode = true;
+async function saveDish(){
+  const name=document.getElementById("guestName").value.trim();
+  const food=document.getElementById("foodName").value.trim();
+  const message=document.getElementById("guestMessage").value.trim();
+  const button=document.getElementById("submitBtn");
+  const status=document.getElementById("iftarStatus");
 
-    const link = location.origin + location.pathname + "?id=" + encodeURIComponent(id);
+  if(!name||!food||!message){
+    status.textContent="Please fill in your name, dish, and message.";
+    return;
+  }
 
-    document.getElementById("home").classList.add("hidden");
-    document.getElementById("createdCard").classList.remove("hidden");
-    document.getElementById("shareLink").value = link;
+  button.disabled=true;
+  status.textContent=editing?"Updating your surprise...":"Sending your surprise...";
 
-    openIftar(id);
-}
+  try{
+    if(editing){
+      await api("edit",{
+        id:currentId,
+        guestToken:getGuestToken(currentId),
+        name,food,message
+      });
+    }else{
+      const data=await api("add",{
+        id:currentId,
+        name,food,message
+      });
 
-async function copyLink() {
-    const input = document.getElementById("shareLink");
-
-    try {
-        await navigator.clipboard.writeText(input.value);
-        alert("Your Iftar link was copied!");
-    } catch {
-        input.select();
-        alert("Copy the selected link.");
-    }
-}
-
-async function openMySurprises() {
-    if (Date.now() < REVEAL_DATE.getTime()) {
-        alert("You can't open your surprises until Maghrib of the first day of Ramadan 2027. 🌙");
-        return;
+      if(!data.guestToken) throw new Error("The server did not return your edit token.");
+      localStorage.setItem("sofretna_guest_"+currentId,data.guestToken);
     }
 
     await openIftar(currentId);
+    status.textContent=editing?"Your surprise was updated!":"Your surprise was sent!";
+  }catch(error){
+    status.textContent="Error: "+error.message;
+  }finally{
+    button.disabled=false;
+  }
 }
 
-function addPlate(label, person = "") {
-    const plate = document.createElement("div");
-    plate.className = "plate";
+const savedId=getMyIftar();
 
-    const dish = document.createElement("span");
-    dish.className = "dish";
-    dish.textContent = label;
-
-    plate.appendChild(dish);
-
-    if (person) {
-        const name = document.createElement("span");
-        name.className = "person";
-        name.textContent = person;
-        plate.appendChild(name);
-    }
-
-    document.getElementById("plates").appendChild(plate);
-}
-
-async function openIftar(id) {
-    currentId = id;
-
-    document.getElementById("iftarCard").classList.remove("hidden");
-
-    const status = document.getElementById("iftarStatus");
-    status.textContent = "Loading Iftar...";
-
-    try {
-        const token = getOwnerToken(id);
-        const guestToken = getGuestToken(id);
-
-        const data = await api("get", { id, token, guestToken });
-        const iftar = data.iftar || {};
-
-        ownerMode = Boolean(data.isOwner);
-
-        document.getElementById("iftarTitle").textContent =
-            (iftar.name || "Our Iftar") + " 🍽️";
-
-        document.getElementById("iftarDescription").textContent =
-            ownerMode
-            ? "This is your Iftar. Your friends are preparing surprises!"
-            : "You've been invited! Add a dish to surprise the owner.";
-
-        document.getElementById("createOwnLink").classList.toggle("hidden", ownerMode);
-
-        document.getElementById("foodForm").classList.add("hidden");
-        document.getElementById("revealArea").classList.add("hidden");
-        document.getElementById("contributorArea").classList.remove("hidden");
-
-        const plates = document.getElementById("plates");
-        plates.innerHTML = "";
-
-        const contributors = data.contributors || [];
-
-        if (!contributors.length) {
-            plates.textContent = "No one has joined yet. Share the link!";
-        } else {
-            contributors.forEach(person => {
-                if (ownerMode) {
-                    addPlate("🎁 Surprise", typeof person === "string" ? person : person.name);
-                } else {
-                    addPlate("🎁 Surprise");
-                }
-            });
-        }
-
-        if (ownerMode && data.revealed) {
-            document.getElementById("contributorArea").classList.add("hidden");
-            document.getElementById("revealArea").classList.remove("hidden");
-
-            const area = document.getElementById("revealedDishes");
-            area.innerHTML = "";
-
-            (data.contributions || []).forEach(item => {
-                const box = document.createElement("div");
-                box.className = "message";
-
-                const title = document.createElement("strong");
-                title.textContent = (item.food || "Dish") + " — " + (item.name || "Guest");
-
-                const message = document.createElement("p");
-                message.textContent = item.message || "";
-
-                box.append(title, message);
-                area.appendChild(box);
-            });
-        }
-
-        // Guests can edit only their own contribution.
-        if (!ownerMode && !data.revealed) {
-            const own = data.ownContribution;
-
-            document.getElementById("foodForm").classList.remove("hidden");
-
-            if (own) {
-                editing = true;
-                document.getElementById("formTitle").textContent = "Edit your surprise ✏️";
-                document.getElementById("guestName").value = own.name || "";
-                document.getElementById("foodName").value = own.food || "";
-                document.getElementById("guestMessage").value = own.message || "";
-                document.getElementById("submitBtn").textContent = "Save changes";
-            } else {
-                editing = false;
-                document.getElementById("formTitle").textContent = "Add your dish 🍲";
-                document.getElementById("guestName").value = "";
-                document.getElementById("foodName").value = "";
-                document.getElementById("guestMessage").value = "";
-                document.getElementById("submitBtn").textContent = "Send my surprise";
-            }
-        }
-
-        status.textContent = "";
-    } catch (error) {
-        status.textContent = "Could not load Iftar: " + error.message;
-    }
-}
-
-async function saveDish() {
-    const name = document.getElementById("guestName").value.trim();
-    const food = document.getElementById("foodName").value.trim();
-    const message = document.getElementById("guestMessage").value.trim();
-
-    const button = document.getElementById("submitBtn");
-    const status = document.getElementById("iftarStatus");
-
-    if (!name || !food || !message) {
-        status.textContent = "Please fill in all three fields.";
-        return;
-    }
-
-    button.disabled = true;
-    status.textContent = editing ? "Updating your surprise..." : "Sending your surprise...";
-
-    try {
-        if (editing) {
-            await api("edit", {
-                id: currentId,
-                guestToken: getGuestToken(currentId),
-                name,
-                food,
-                message
-            });
-            status.textContent = "Your surprise was updated!";
-        } else {
-            const data = await api("add", {
-                id: currentId,
-                name,
-                food,
-                message
-            });
-
-            if (data.guestToken) {
-                localStorage.setItem("sofretna_guest_" + currentId, data.guestToken);
-            }
-
-            status.textContent = "Your surprise was sent!";
-        }
-
-        await openIftar(currentId);
-        status.textContent = editing ? "Your surprise was updated!" : "Your surprise was sent!";
-    } catch (error) {
-        status.textContent = "Error: " + error.message;
-    } finally {
-        button.disabled = false;
-    }
-}
-
-const savedId = getMyIftar();
-
-if (sharedId) {
-    if (sharedId === savedId) {
-        showMyIftar(sharedId);
-    } else {
-        document.getElementById("home").classList.add("hidden");
-        openIftar(sharedId);
-    }
-} else if (savedId) {
-    showMyIftar(savedId);
+if(sharedId){
+  if(sharedId===savedId){
+    showMyIftar(sharedId);
+  }else{
+    document.getElementById("home").classList.add("hidden");
+    openIftar(sharedId);
+  }
+}else if(savedId){
+  showMyIftar(savedId);
 }
 </script>
-
 </body>
 </html>
