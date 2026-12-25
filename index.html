@@ -426,7 +426,7 @@ async function openIftar(id) {
         const token = getOwnerToken(id);
         const guestToken = getGuestToken(id);
 
-        const data = await api("get", { id, ownerToken: token, guestToken });
+        const data = await api("get", { id, token, guestToken });
         const iftar = data.iftar || {};
 
         ownerMode = Boolean(data.isOwner);
