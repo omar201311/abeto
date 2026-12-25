@@ -398,8 +398,14 @@ hr {
 
             <input id="guestName" placeholder="Your name" maxlength="30">
             <input id="foodName" placeholder="Your dish (e.g. Mahshi)" maxlength="60">
-            <textarea id="guestMessage" placeholder="Write a little message..." maxlength="200"></textarea>
-
+            <textarea
+                id="guestMessage"
+                placeholder="Write a little message..."
+                rows="3"
+                maxlength="300"
+                spellcheck="false"
+                autocomplete="off"
+            ></textarea>
             <button id="submitBtn" onclick="addDish()">Send my surprise</button>
         </div>
 
